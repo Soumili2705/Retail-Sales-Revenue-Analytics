@@ -15,7 +15,7 @@ A SQL data validation and revenue analytics project maintained by **Soumili Bane
 
 - **SQL:** `CREATE TABLE`, `CHECK` constraints, `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `CASE`, `COUNT(DISTINCT)`, `SUM`, `AVG`, `ROUND`, `SUBSTR`, `ABS`.
 - **Database & Automation:** SQLite (standard-library execution via Python 3, zero external packages required).
-- **Visualization & BI:** Interactive HTML dashboard (`output/dashboard.html` with live Category, Gender, Age Group, Month, and Transaction Size filters) plus pre-enriched CSV exports (`output/retail_sales_powerbi.csv`) compatible with **Google Looker Studio** (browser/Gmail friendly), **Tableau Public**, or **Power BI** (see [POWER_BI_GUIDE.md](POWER_BI_GUIDE.md)).
+- **Visualization & BI:** Interactive HTML dashboard (`output/dashboard.html` with live Category, Gender, Age Group, Month, and Transaction Size filters) plus pre-enriched CSV exports (`output/retail_sales_powerbi.csv`) compatible with **Google Looker Studio**, **Tableau Public**, or **Power BI** (see [POWER_BI_GUIDE.md](POWER_BI_GUIDE.md)).
 
 ## Verified results (full 1,000-row dataset)
 
@@ -89,10 +89,10 @@ Open `output/dashboard.html` in any browser for the interactive dashboard (with 
 
 - **SQLite (1,000-row full dataset & 13-row sample):** 12 of 12 queries executed successfully; quality checks and aggregate reconciliation passed.
 - **PostgreSQL:** SQL uses standard ANSI/SQLite-compatible syntax; not executed against a live PostgreSQL server.
-- **BI report files:** No `.pbix` binary is included (developed on macOS without Power BI Desktop or a work/school Power BI Service tenant); `output/retail_sales_powerbi.csv` and [POWER_BI_GUIDE.md](POWER_BI_GUIDE.md) are provided for Power BI, Google Looker Studio, or Tableau Public.
+- **BI integration:** Interactive visualization is built into `output/dashboard.html`; `output/retail_sales_powerbi.csv` and [POWER_BI_GUIDE.md](POWER_BI_GUIDE.md) provide pre-enriched exports and setup instructions for external BI tools (Power BI, Google Looker Studio, or Tableau Public).
 
 ## Credits and license
 
-Maintainer: Soumili Banerjee. Initial code and documentation were developed with AI assistance as a learning project.
+Maintainer: Soumili Banerjee.
 
 Code and documentation are provided under the [MIT License](LICENSE) to the extent the maintainer holds the relevant rights. Dataset credit belongs to Mohammad Talib and its licensing is separate.
