@@ -1,8 +1,12 @@
-# Dataset source
+# Dataset Information
 
-- Dataset: Retail Sales Dataset, Mohammad Talib, Kaggle.
-- Original listing: https://www.kaggle.com/datasets/mohammadtalib786/retail-sales-dataset
-- License reported as CC0 (Public Domain): https://nichedb.dev/i/752355031 . Verify the current Kaggle listing before redistributing the full file.
-- The included `sample_retail_sales.csv` is a 13-record excerpt of the dataset from the publicly accessible CSV mirror: https://raw.githubusercontent.com/Naseerahmadtaraki/RetailSotreDataset/main/retail_sales_dataset.csv . It is NOT the complete dataset.
-- Download and extract `retail_sales_dataset.csv` from Kaggle, and place it here for full analysis. No other repository's program code was used.
-- The project MIT license applies only to the code and documentation to the extent licensable; the original data remains separately licensed. The data is fictional, and the currency is unspecified.
+- **Dataset:** Retail Sales Dataset
+- **Creator:** Mohammad Talib
+- **Source:** Kaggle
+- **License:** CC0 – Public Domain
+- **Records in complete dataset:** 1,000 (`data/retail_sales_dataset.csv`)
+- **Columns:** 9 (`Transaction ID`, `Date`, `Customer ID`, `Gender`, `Age`, `Product Category`, `Quantity`, `Price per Unit`, `Total Amount`)
+- **Sample subset:** 13 records (`data/sample_retail_sales.csv`, used by `--sample`)
+- **Dataset URL:** https://www.kaggle.com/datasets/mohammadtalib786/retail-sales-dataset
+
+The dataset contains fictional retail transactions (currency is unspecified in the source) and is used for educational SQL analysis and visualization. No external repository program code was used. The original dataset is credited separately from the project code and documentation, which are distributed under the [MIT License](../LICENSE).

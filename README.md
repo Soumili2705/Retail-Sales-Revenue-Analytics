@@ -2,7 +2,9 @@
 
 A SQL data validation and revenue analytics project maintained by **Soumili Banerjee**. It validates raw retail transactions against relational constraints, audits data quality, computes business KPIs across categories, months, and customer demographics using SQLite, and generates an interactive HTML dashboard plus BI-ready exports.
 
-![Retail Sales & Revenue Analytics Summary](assets/dashboard_summary.svg)
+## Dashboard Preview
+
+![Retail Sales Dashboard](assets/dashboard_summary.svg)
 
 ## Project objectives
 
@@ -50,24 +52,24 @@ Executed locally via `python3 run_project.py` on `data/retail_sales_dataset.csv`
 
 ## Dataset
 
-Source: [Retail Sales Dataset by Mohammad Talib on Kaggle](https://www.kaggle.com/datasets/mohammadtalib786/retail-sales-dataset). The source contains 1,000 fictional retail transactions across nine columns (`Transaction ID`, `Date`, `Customer ID`, `Gender`, `Age`, `Product Category`, `Quantity`, `Price per Unit`, `Total Amount`). Currency is unspecified.
+Source: [Retail Sales Dataset by Mohammad Talib on Kaggle](https://www.kaggle.com/datasets/mohammadtalib786/retail-sales-dataset) (**License: CC0 – Public Domain**). The complete dataset (`data/retail_sales_dataset.csv`) contains 1,000 fictional retail transactions across nine columns (`Transaction ID`, `Date`, `Customer ID`, `Gender`, `Age`, `Product Category`, `Quantity`, `Price per Unit`, `Total Amount`). Currency is unspecified.
 
-The repository includes a 13-record sample (`data/sample_retail_sales.csv`) for quick verification; `data/retail_sales_dataset.csv` and `output/` are git-ignored so the full external CSV is not redistributed automatically. See [dataset notes](data/README.md) for license and attribution details.
+Both the complete 1,000-row dataset (`data/retail_sales_dataset.csv`) and a 13-record quick-test excerpt (`data/sample_retail_sales.csv`) are included in the repository so the analysis runs immediately after cloning. Generated files in `output/` remain git-ignored and are produced locally by `run_project.py`. See [dataset notes](data/README.md) for attribution details.
 
 ## How to run
 
 Python 3 is required; no third-party packages are needed.
 
-**Quick sample run (works immediately after cloning):**
-
-```bash
-python3 run_project.py --sample
-```
-
-**Full dataset run:** Download `retail_sales_dataset.csv` from Kaggle into `data/`, then run:
+**Full dataset run (works immediately after cloning):**
 
 ```bash
 python3 run_project.py
+```
+
+**Quick sample run (13-row subset):**
+
+```bash
+python3 run_project.py --sample
 ```
 
 Open `output/dashboard.html` in any browser for the interactive dashboard (with live Category, Gender, Age Group, Month, and Transaction Size slicers and clickable cross-filtering). The runner also writes `output/q01.csv`–`q12.csv`, `output/retail_sales_clean.csv`, and `output/retail_sales_powerbi.csv` (pre-enriched with `sales_month`, `age_group`, and `transaction_tier` for external BI tools). On Windows, use `python` instead of `python3` if required.
@@ -81,9 +83,9 @@ Open `output/dashboard.html` in any browser for the interactive dashboard (with 
 | `03_sales_analysis.sql` | KPIs, trends, and segmentation queries (`Q05`–`Q12`) |
 | `run_project.py` | Automated SQLite runner, reconciliation checks, SVG summary, and interactive HTML dashboard |
 | `assets/dashboard_summary.svg` | Vector summary chart rendered in this README from verified SQLite aggregates |
-| `data/` | 13-row sample CSV and dataset attribution |
+| `data/` | Complete 1,000-row CC0 dataset, 13-row sample CSV, and dataset attribution |
 | `POWER_BI_GUIDE.md` | Optional Power BI Web/Desktop setup and DAX measures |
-| `TEST_RESULTS.md` | Sample-mode verification notes and negative input checks |
+| `TEST_RESULTS.md` | Full 1,000-row and 13-row sample verification results and limitations |
 
 ## Verification & environment notes
 
