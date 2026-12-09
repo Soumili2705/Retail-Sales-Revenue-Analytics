@@ -200,14 +200,16 @@ def make_dashboard(path, reports, mode, powerbi_rows):
     height: 100%; border-radius: 6px; transition: width 0.2s ease;
   }}
   .bar.blue {{ background: linear-gradient(90deg, #1d4ed8, #3b82f6); }}
+  .month-scroll {{ overflow-x: auto; padding-bottom: 4px; }}
   .month-chart {{
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
-    gap: 8px; align-items: end; height: 190px; padding-top: 22px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(52px, 1fr);
+    gap: 8px; align-items: end; min-height: 175px; padding-top: 10px;
   }}
   .mcol {{
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-    height: 100%; cursor: pointer; padding: 3px; border-radius: 6px;
+    cursor: pointer; padding: 4px 3px; border-radius: 6px;
   }}
+  .panel-full {{ margin-bottom: 14px; }}
   .mcol:hover {{ background: #f8fafc; }}
   .mcol.active {{ background: var(--accent-soft); outline: 1px solid var(--accent); }}
   .mval {{ font-size: 10px; color: var(--muted); margin-bottom: 4px; font-variant-numeric: tabular-nums; }}
@@ -285,21 +287,22 @@ def make_dashboard(path, reports, mode, powerbi_rows):
     </section>
   </div>
 
-  <div class="grid-2">
-    <section class="panel">
-      <h2>Monthly Sales Trend <span class="hint">(click month to filter)</span></h2>
+  <section class="panel panel-full">
+    <h2>Monthly Sales Trend <span class="hint">(click month to filter)</span></h2>
+    <div class="month-scroll">
       <div class="month-chart" id="chart-month"></div>
-    </section>
-    <section class="panel">
-      <h2>Category &amp; Gender Breakdown</h2>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Category</th><th>Gender</th><th>Transactions</th><th>Total Sales</th></tr></thead>
-          <tbody id="tbl-cat-gender"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section class="panel panel-full">
+    <h2>Category &amp; Gender Breakdown</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Category</th><th>Gender</th><th>Transactions</th><th>Total Sales</th></tr></thead>
+        <tbody id="tbl-cat-gender"></tbody>
+      </table>
+    </div>
+  </section>
 
   <h2 class="section-title">Verified SQL Queries &amp; Outputs (Full Unfiltered SQLite Results)</h2>
   {tables_html}
