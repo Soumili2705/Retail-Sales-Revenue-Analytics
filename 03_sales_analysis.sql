@@ -55,3 +55,13 @@ FROM retail_sales
 GROUP BY product_category
 HAVING COUNT(*) >= 10
 ORDER BY transactions DESC;
+
+-- Q13: Revenue vs. order share by category
+SELECT product_category,
+       COUNT(*) AS transactions,
+       ROUND(100.0 * COUNT(*) / NULLIF((SELECT COUNT(*) FROM retail_sales), 0), 2) AS order_share_pct,
+       SUM(total_amount) AS total_sales,
+       ROUND(100.0 * SUM(total_amount) / NULLIF((SELECT SUM(total_amount) FROM retail_sales), 0), 2) AS revenue_share_pct
+FROM retail_sales
+GROUP BY product_category
+ORDER BY revenue_share_pct DESC, product_category;
