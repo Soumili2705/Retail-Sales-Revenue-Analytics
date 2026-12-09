@@ -48,22 +48,6 @@ Key observations:
 - `data/sample_retail_sales.csv` — 13-row sample for quick testing
 - `TEST_RESULTS.md` — test summary and notes
 
-## How to run
-
-Run on the full 1,000-row dataset:
-
-```bash
-python3 run_project.py
-```
-
-Or run on the 13-row sample:
-
-```bash
-python3 run_project.py --sample
-```
-
-Then open `output/dashboard.html` in a browser. Query CSV files are saved in `output/` (ignored by Git).
-
 ## Notes & credits
 
 - Tested on SQLite (`Q01`–`Q13` passed); not executed on a PostgreSQL server.
