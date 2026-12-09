@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+output/
+data/retail_sales_dataset.csv
+*.db
